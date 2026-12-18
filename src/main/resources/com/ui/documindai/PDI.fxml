@@ -19,16 +19,6 @@
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="224.0" spacing="4.0">
-               <children>
-                  <StackPane prefHeight="150.0" prefWidth="200.0" styleClass="brand-icon">
-                     <children>
-                        <Label styleClass="brand-icon-text" text="D" />
-                     </children>
-                  </StackPane>
-                  <Label styleClass="brand-title" text="DocumindAI" />
-               </children>
-            </HBox>
             <Label styleClass="tagline" text="Understand Your Documents, Intelligently" wrapText="true" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="+Upload your pdf" />
             <Label styleClass="section-label" text="IMPORTED DOCUMENTS" />
@@ -52,7 +42,7 @@
    <top>
       <HBox prefHeight="80.0" prefWidth="1277.0" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="1287.0" spacing="12.0" styleClass="header-bar">
+            <HBox prefHeight="80.0" prefWidth="991.0" spacing="12.0" styleClass="header-bar">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -60,6 +50,17 @@
                   <Insets bottom="24.0" left="24.0" right="24.0" top="16.0" />
                </padding>
                <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="224.0" spacing="4.0">
+                     <children>
+                        <StackPane prefHeight="150.0" prefWidth="200.0" styleClass="brand-icon">
+                           <children>
+                              <Label styleClass="brand-icon-text" text="D" />
+                           </children>
+                        </StackPane>
+                        <Label styleClass="brand-title" text="DocumindAI" />
+                     </children>
+                  </HBox>
+                  <Region prefHeight="39.0" prefWidth="5.0" />
                   <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="434.0" styleClass="header-bar">
                      <children>
                         <Label prefHeight="23.0" prefWidth="271.0" styleClass="doc-title" text="Q4_Financial_Report.pdf" />
@@ -68,6 +69,11 @@
                   </VBox>
                   <Region prefHeight="39.0" prefWidth="106.0" />
                   <Button alignment="TOP_LEFT" mnemonicParsing="false" styleClass="secondary-button" text="✨ Summarize" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="10.0" prefWidth="285.0" style="-fx-background-color: white;">
+               <children>
+                  <Label alignment="CENTER" prefHeight="45.0" prefWidth="109.0" styleClass="panel-title" text="Sources" textAlignment="JUSTIFY" />
                </children>
             </HBox>
          </children>
@@ -90,7 +96,7 @@
             <Insets bottom="24.0" left="200.0" right="200.0" top="24.0" />
          </padding>
          <children>
-            <TextField styleClass="chat-input" text="Ask a questin about your document" HBox.hgrow="ALWAYS" />
+            <TextField promptText="Ask a questin about your document" styleClass="chat-input" HBox.hgrow="ALWAYS" />
             <Button mnemonicParsing="false" styleClass="primary-button" text="Send" />
          </children>
          <BorderPane.margin>
@@ -101,12 +107,6 @@
    <right>
       <VBox prefHeight="300.0" prefWidth="300.0" styleClass="sources-panel" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER" prefHeight="45.0" prefWidth="299.0" styleClass="panel-title">
-               <children>
-                  <Label alignment="CENTER" prefHeight="45.0" prefWidth="109.0" styleClass="panel-title" text="Sources" textAlignment="JUSTIFY" />
-                  <Label styleClass="badge" text="page 3" />
-               </children>
-            </HBox>
             <VBox prefHeight="172.0" prefWidth="299.0" styleClass="source-card">
                <children>
                   <HBox prefHeight="36.0" prefWidth="297.0">
