@@ -22,7 +22,7 @@ Java 21 · JavaFX · LangChain4j · Ollama · Apache Tika · SQLite · Maven
 Requires JDK 21 and Maven.
 
 ```bash
-git clone https://github.com/<your-username>/documind-ai.git
+git clone https://github.com/sinmynanon3333-boop/document-ai-java.git
 cd documind-ai
 mvn clean compile javafx:run
 ```
