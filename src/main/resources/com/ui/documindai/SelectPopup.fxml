@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@browse-model.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@browse-model.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.BrowseController">
    <children>
       <VBox layoutX="-1.0" layoutY="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@browse-model.css">
          <children>
@@ -26,7 +26,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="558.0" spacing="12.0">
                <children>
-                  <TextField promptText="Search local models" styleClass="search-field" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="selectedModelTextField" promptText="Search local models" styleClass="search-field" HBox.hgrow="ALWAYS" />
                   <Button mnemonicParsing="false" styleClass="secondary-button" text="Choose File" />
                </children>
             </HBox>
@@ -49,8 +49,8 @@
             <Label styleClass="muted-label" text="All selected models run 100% offline on your device" />
             <HBox alignment="CENTER_RIGHT" prefHeight="78.0" prefWidth="538.0" spacing="12.0" styleClass="footer-row">
                <children>
-                  <Button mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
-                  <Button mnemonicParsing="false" styleClass="primary-button" text="Button" />
+                  <Button mnemonicParsing="false" onAction="#Cancel" styleClass="secondary-button" text="Cancel" />
+                  <Button mnemonicParsing="false" onAction="#SelectedModel" styleClass="primary-button" text="Select Model" />
                </children>
             </HBox>
          </children>

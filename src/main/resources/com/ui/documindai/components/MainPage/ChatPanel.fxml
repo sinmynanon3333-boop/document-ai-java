@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="chatScroll"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="chat-scroll">
+   <content>
+      <VBox fx:id="chatBox" spacing="20" styleClass="chatBox">
+         <padding>
+            <Insets top="20" right="24" bottom="20" left="24"/>
+         </padding>
+      </VBox>
+   </content>
+</ScrollPane>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      alignment="CENTER_LEFT" minHeight="70" prefHeight="70" spacing="10" styleClass="top-bar">
+   <padding>
+      <Insets top="16" right="32" bottom="16" left="32"/>
+   </padding>
+
+   <StackPane minWidth="34" prefWidth="34" prefHeight="27" styleClass="logo-box">
+      <Label text="D"/>
+   </StackPane>
+   <Label styleClass="brand-name" text="DocuMind AI"/>
+
+   <!-- Pushes the tagline to the right -->
+   <Region HBox.hgrow="ALWAYS"/>
+
+   <Label styleClass="text-muted" text="Understand your documents intelligently"/>
+</HBox>

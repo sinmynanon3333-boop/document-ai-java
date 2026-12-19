@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxWidth="Infinity" prefWidth="428" spacing="12" styleClass="card" HBox.hgrow="ALWAYS" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="10" left="10" right="10" top="10" />
+   </padding>
+
+   <!-- Card header -->
+   <HBox alignment="CENTER_LEFT" spacing="10">
+      <HBox alignment="CENTER" minWidth="50" prefHeight="50" prefWidth="50" styleClass="icon-box">
+         <Label text="🖥" textFill="#351ae8">
+            <font>
+               <Font size="25.0" />
+            </font>
+         </Label>
+      </HBox>
+      <VBox>
+         <Label styleClass="title-md" text="Import Local Model" />
+         <Label styleClass="text-muted-sm" text="GGUF, ONNX, or local Ollama" />
+      </VBox>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label styleClass="badge" text="Private" />
+   </HBox>
+
+   <Label prefHeight="57.0" prefWidth="408.0" text="Run all embeddings and chat inference offline on your own hardware. Your PDFs and questions never leave this device." wrapText="true" />
+
+   <!-- File picker box -->
+   <VBox prefHeight="102.0" prefWidth="408.0" spacing="10" styleClass="tint-box">
+      <padding>
+         <Insets bottom="16" left="16" right="16" top="16" />
+      </padding>
+      <HBox>
+         <Label styleClass="label-blue" text="Selected Model File" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Label styleClass="text-muted-sm" text="4.7GB" />
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="8" styleClass="file-row">
+         <Label text="📂">
+            <font>
+               <Font size="17.0" />
+            </font>
+         </Label>
+         <Label fx:id="selectedModel" text="Select Models" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" styleClass="link-button" text="Browse" />
+      </HBox>
+   </VBox>
+
+   <!-- Pushes the footer to the bottom so both cards line up -->
+   <Region VBox.vgrow="ALWAYS" />
+
+   <VBox styleClass="card-footer">
+      <padding>
+         <Insets bottom="12" left="20" right="20" top="12" />
+      </padding>
+      <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-primary" text="Continue with Local Model →" />
+   </VBox>
+</VBox>

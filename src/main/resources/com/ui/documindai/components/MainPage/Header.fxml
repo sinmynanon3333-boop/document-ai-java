@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      alignment="CENTER_LEFT" minHeight="80" prefHeight="80" spacing="12" styleClass="header-bar">
+   <padding>
+      <Insets top="16" right="24" bottom="16" left="24"/>
+   </padding>
+
+   <!-- Brand -->
+   <HBox alignment="CENTER_LEFT" spacing="8">
+      <StackPane minWidth="32" minHeight="32" prefWidth="32" prefHeight="32" styleClass="brand-icon">
+         <Label styleClass="brand-icon-text" text="D"/>
+      </StackPane>
+      <Label styleClass="brand-title" text="DocumindAI"/>
+   </HBox>
+
+   <!-- Current document -->
+   <VBox alignment="CENTER_LEFT">
+      <HBox.margin>
+         <Insets left="24"/>
+      </HBox.margin>
+      <Label fx:id="docTitle" styleClass="doc-title" text="No document selected"/>
+      <Label fx:id="docInfo" styleClass="tagline" text="Upload a PDF to get started"/>
+   </VBox>
+
+   <!-- Pushes the button to the right -->
+   <Region HBox.hgrow="ALWAYS"/>
+
+   <Button fx:id="summarizeButton" mnemonicParsing="false" styleClass="secondary-button"
+           text="✨ Summarize" />
+</HBox>

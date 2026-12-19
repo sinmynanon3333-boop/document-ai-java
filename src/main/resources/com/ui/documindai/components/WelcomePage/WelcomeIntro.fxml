@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      alignment="TOP_CENTER" maxWidth="560" prefWidth="560" spacing="8">
+   <Label styleClass="badge" text="ITC-Group 6"/>
+   <Label styleClass="title-lg" text="Welcome to DocuMind AI"/>
+   <Label styleClass="text-muted" textAlignment="CENTER" wrapText="true"
+          text="Select how you want to power document analysis and Q&amp;A. You can switch between local and cloud models anytime in settings."/>
+</VBox>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      minWidth="260" prefWidth="260" spacing="20" styleClass="sidebar">
+   <padding>
+      <Insets top="16" right="16" bottom="16" left="16"/>
+   </padding>
+
+   <Label styleClass="tagline" text="Understand Your Documents, Intelligently" wrapText="true"/>
+
+   <Button fx:id="uploadButton" maxWidth="Infinity" styleClass="primary-button"
+           text="+ Upload your PDF" />
+
+   <Label styleClass="section-label" text="IMPORTED DOCUMENTS"/>
+
+   <ListView fx:id="docList" styleClass="doc-list" VBox.vgrow="ALWAYS"/>
+
+   <HBox spacing="10" styleClass="storage-card">
+      <padding>
+         <Insets top="10" right="10" bottom="10" left="10"/>
+      </padding>
+      <VBox>
+         <Label fx:id="storageTitle" styleClass="storage-title" text="0 PDFs indexed"/>
+         <Label fx:id="storageSubtitle" styleClass="tagline" text="0 pages ready"/>
+      </VBox>
+   </HBox>
+</VBox>
