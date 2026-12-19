@@ -1,0 +1,144 @@
+/* Colors from the Stitch design:
+   primary #2563EB | heading #1E40AF | tint #EFF6FF | tint border #BFDBFE
+   border #E5E7EB | muted text #505F76 | text #0B1C30 */
+
+.modal-root {
+    -fx-background-color: white;
+    -fx-border-color: #E5E7EB;
+    -fx-border-width: 1;
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Header */
+.icon-box {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+}
+.icon-text {
+    -fx-text-fill: #2563EB;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.modal-title {
+    -fx-text-fill: #1E40AF;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+.modal-subtitle,
+.muted-label {
+    -fx-text-fill: #505F76;
+    -fx-font-size: 13px;
+}
+
+/* Search field */
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+}
+.search-field:focused {
+    -fx-border-color: #2563EB;
+}
+
+/* Buttons */
+.primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+.primary-button:hover { -fx-background-color: #1D4ED8; }
+.primary-button:disabled { -fx-opacity: 0.5; }
+
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #1E40AF;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+}
+
+.icon-button {
+    -fx-background-color: white;
+    -fx-text-fill: #505F76;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+.icon-button:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-text-fill: #1E40AF;
+}
+
+/* Model list */
+.model-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.model-list .list-cell,
+.model-list .list-cell:filled:hover,
+.model-list .list-cell:filled:selected,
+.model-list .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+
+.model-row {
+    -fx-background-color: white;
+    -fx-border-color: #E5E7EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+}
+.list-cell:hover .model-row {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+}
+.list-cell:selected .model-row {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #2563EB;
+}
+
+.model-name {
+    -fx-text-fill: #0B1C30;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+.list-cell:selected .model-name { -fx-text-fill: #1E40AF; }
+
+.model-details,
+.model-size {
+    -fx-text-fill: #505F76;
+    -fx-font-size: 13px;
+}
+
+/* Footer */
+.footer-row {
+    -fx-border-color: #E5E7EB transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16 0 0 0;
+}
