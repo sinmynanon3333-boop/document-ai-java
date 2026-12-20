@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxWidth="Infinity" prefWidth="428" spacing="12" styleClass="card" HBox.hgrow="ALWAYS" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxWidth="Infinity" prefWidth="428" spacing="12" styleClass="card" HBox.hgrow="ALWAYS" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.BrowseController">
    <padding>
       <Insets bottom="10" left="10" right="10" top="10" />
    </padding>
@@ -48,9 +48,9 @@
                <Font size="17.0" />
             </font>
          </Label>
-         <Label fx:id="selectedModel" text="Select Models" />
+         <Label fx:id="selectedModelHome" text="Select Models" />
          <Region HBox.hgrow="ALWAYS" />
-         <Button mnemonicParsing="false" styleClass="link-button" text="Browse" />
+         <Button mnemonicParsing="false" onAction="#onClickBrowse" styleClass="link-button" text="Browse" />
       </HBox>
    </VBox>
 

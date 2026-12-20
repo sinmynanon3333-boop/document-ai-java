@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@browse-model.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.BrowseController">
+<AnchorPane fx:id="popRoot" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@style/browse-model.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.SelectModelController">
    <children>
-      <VBox layoutX="-1.0" layoutY="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@browse-model.css">
+      <VBox layoutX="-1.0" layoutY="1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="461.0" prefWidth="560.0" styleClass="modal-root" stylesheets="@style/browse-model.css">
          <children>
             <HBox prefHeight="58.0" prefWidth="558.0">
                <children>
@@ -50,7 +50,7 @@
             <HBox alignment="CENTER_RIGHT" prefHeight="78.0" prefWidth="538.0" spacing="12.0" styleClass="footer-row">
                <children>
                   <Button mnemonicParsing="false" onAction="#Cancel" styleClass="secondary-button" text="Cancel" />
-                  <Button mnemonicParsing="false" onAction="#SelectedModel" styleClass="primary-button" text="Select Model" />
+                  <Button mnemonicParsing="false" onAction="#setModel" styleClass="primary-button" text="Select Model" />
                </children>
             </HBox>
          </children>
