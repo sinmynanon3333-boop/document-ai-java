@@ -1,6 +1,7 @@
 package com.ui.documindai.controllers;
 
 import java.io.IOException;
+import java.util.List;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,6 +13,7 @@ public class SelectModelController {
     @FXML
     TextField selectedModelTextField;
     private BrowseController browse;
+    private  List<ModelType> models=MainController.models();
 
     public void setBrowse(BrowseController b) {
         browse = b;
@@ -33,6 +35,11 @@ public class SelectModelController {
         pop.close();
     }
 
+    @FXML
+    public void initialize() {
+        selectedModelTextField.textProperty().addListener((observer, old, value) -> {
+        });
+    }
     // @FXML
     // private void Browse(ActionEvent event) throws IOException {
     // // BrowseController selected=new BrowseController();
