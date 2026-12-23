@@ -1,12 +1,15 @@
 package com.ui.documindai.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
+
+import com.fasterxml.jackson.databind.JsonNode;
 import com.ui.documindai.controllers.MainController;
 
-
-
 public class OllamaStart {
+    private  List<MainController.ModelType> modelsRequest=new ArrayList<>();
     public String start() {
         try {
             new ProcessBuilder("ollama", "serve").start();
@@ -22,17 +25,35 @@ public class OllamaStart {
         return "started";
     }
 
-  public  Boolean is_alive() throws IOException{
-        if(HttpHelper.get("")!=null){
-            return  true;
+    public Boolean is_alive() throws IOException {
+        JsonNode request=HttpHelper.get("http://localhost:11434/api/tags ");
+        if (request!= null ) {
+            return true;
+        }
+        JsonNode models=request.get("models");
+        for(JsonNode model :models){
+            String name=model.get("name").asText();
+            String Size=model.path("details").get("parameter_size").asText();
+            int context=model.path("details").get("context_length").asInt();
+            JsonNode capability=model.get("capabilities");
+            String[] camp;
+            if(capability.isArray()){
+                camp =new String[capability.size()];
+            for(int i=0;i<capability.size();i++){
+                camp[i]=capability.get(i).asText();
+            }
+            }
+            MainController.ModelType modelInsert= new MainController.ModelType(name,Size,context,camp);
+            modelsRequest.add(modelInsert);
         }
         return false;
-  }
-  public void RequestModels() throws IOException{
-        if(is_alive()){
-            MainController.setModels(null);
-        }else{
-            
+    }
+
+    public void RequestModels() throws IOException {
+        if (is_alive()) {
+            MainController.setModels(modelsRequest);
+        } else {
+            this.start();
         }
-  }
+    }
 }

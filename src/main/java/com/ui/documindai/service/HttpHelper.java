@@ -21,6 +21,9 @@ public class HttpHelper {
             System.out.println("Request interrupted ");
             return  null;
         }
+        if(response.statusCode()!=200){
+            return  null;
+        }
         ObjectMapper jsonMap = new ObjectMapper();
         JsonNode json=jsonMap.readTree(response.body());
         return  json;
@@ -37,6 +40,9 @@ public class HttpHelper {
 
         }catch(InterruptedException exception){
             System.out.println("Request interrupted ");
+            return  null;
+        }
+        if(response.statusCode()!=201){
             return  null;
         }
         ObjectMapper jsonMap = new ObjectMapper();

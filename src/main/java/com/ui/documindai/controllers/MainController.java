@@ -4,24 +4,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.stage.Stage;
-
-class ModelType {
+public class MainController {
+    public static class ModelType {
     String modelName;
-    int SizeParamt;
-    String location;
-    String campibility;
-    ModelType(String modelname,int size,String locat,String camp){
+    String SizeParamt;
+    int ContextLen;
+    String[] campibility;
+    public ModelType(String modelname,String size,int Context,String[] camp){
         this.modelName=modelname;
         this.SizeParamt=size;
-        this.location=locat;
+        this.ContextLen=Context;
         this.campibility=camp;
     }
     public ModelType getModel(){
         return  this;
     }
 }
-
-public class MainController {
     private static final MainController instance = new MainController();
     private static String selectedModel;
     private static Stage popUp;

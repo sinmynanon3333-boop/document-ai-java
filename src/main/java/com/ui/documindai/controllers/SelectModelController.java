@@ -13,7 +13,7 @@ public class SelectModelController {
     @FXML
     TextField selectedModelTextField;
     private BrowseController browse;
-    private  List<ModelType> models=MainController.models();
+    private  List<MainController.ModelType> models=MainController.getModels();
 
     public void setBrowse(BrowseController b) {
         browse = b;
@@ -39,6 +39,7 @@ public class SelectModelController {
     public void initialize() {
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
         });
+        
     }
     // @FXML
     // private void Browse(ActionEvent event) throws IOException {
