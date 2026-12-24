@@ -10,13 +10,15 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class HttpHelper {
-      public static  JsonNode get(String url) throws IOException {
+      public static  JsonNode get(String url) {
+        try{
+
+       
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).GET().build();
         HttpResponse<String> response;
         try{
-       response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
+        response = client.send(request, HttpResponse.BodyHandlers.ofString());
         }catch(InterruptedException exception){
             System.out.println("Request interrupted ");
             return  null;
@@ -27,6 +29,9 @@ public class HttpHelper {
         ObjectMapper jsonMap = new ObjectMapper();
         JsonNode json=jsonMap.readTree(response.body());
         return  json;
+         }catch(IOException exxException){
+            return  null;
+         }
     }
      public static  JsonNode post(String url, String jsonBody) throws IOException {
         HttpClient client = HttpClient.newHttpClient();

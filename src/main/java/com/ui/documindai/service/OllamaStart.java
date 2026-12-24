@@ -26,9 +26,9 @@ public class OllamaStart {
     }
 
     public Boolean is_alive() throws IOException {
-        JsonNode request=HttpHelper.get("http://localhost:11434/api/tags ");
-        if (request!= null ) {
-            return true;
+        JsonNode request=HttpHelper.get("http://localhost:11434/api/tags");
+        if (request == null ) {
+            return false;
         }
         JsonNode models=request.get("models");
         for(JsonNode model :models){
@@ -37,16 +37,14 @@ public class OllamaStart {
             int context=model.path("details").get("context_length").asInt();
             JsonNode capability=model.get("capabilities");
             String[] camp;
-            if(capability.isArray()){
-                camp =new String[capability.size()];
+            camp =new String[capability.size()];
             for(int i=0;i<capability.size();i++){
                 camp[i]=capability.get(i).asText();
-            }
             }
             MainController.ModelType modelInsert= new MainController.ModelType(name,Size,context,camp);
             modelsRequest.add(modelInsert);
         }
-        return false;
+        return true;
     }
 
     public void RequestModels() throws IOException {
@@ -54,6 +52,7 @@ public class OllamaStart {
             MainController.setModels(modelsRequest);
         } else {
             this.start();
+            is_alive();
         }
     }
 }

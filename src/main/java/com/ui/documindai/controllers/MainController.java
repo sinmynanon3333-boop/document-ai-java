@@ -19,6 +19,10 @@ public class MainController {
     public ModelType getModel(){
         return  this;
     }
+    @Override
+    public String toString(){
+        return "Model: "+this.modelName+", Size : "+this.SizeParamt+", Context : "+this.ContextLen;
+    }
 }
     private static final MainController instance = new MainController();
     private static String selectedModel;

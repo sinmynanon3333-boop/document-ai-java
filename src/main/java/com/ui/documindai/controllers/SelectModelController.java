@@ -5,6 +5,9 @@ import java.util.List;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -13,7 +16,9 @@ public class SelectModelController {
     @FXML
     TextField selectedModelTextField;
     private BrowseController browse;
-    private  List<MainController.ModelType> models=MainController.getModels();
+    private List<MainController.ModelType> models = MainController.getModels();
+    @FXML
+    private ListView<MainController.ModelType> ModelListView;
 
     public void setBrowse(BrowseController b) {
         browse = b;
@@ -39,8 +44,30 @@ public class SelectModelController {
     public void initialize() {
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
         });
-        
+        ModelListView.setCellFactory(listView -> new ListCell<>() {
+            @Override
+            protected void updateItem(MainController.ModelType item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setGraphic(null);
+                } else {
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("model-row.fxml"));
+
+                        setGraphic(loader.load());
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+        ModelListView.getItems().addAll(MainController.getModels());
+
     }
+
     // @FXML
     // private void Browse(ActionEvent event) throws IOException {
     // // BrowseController selected=new BrowseController();

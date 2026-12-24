@@ -1,0 +1,4 @@
+.model-row-selected {
+  -fx-background-color: #eff6ff;
+  -fx-border-color: #2563eb;
+}
