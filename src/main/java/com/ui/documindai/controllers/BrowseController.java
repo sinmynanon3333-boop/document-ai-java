@@ -60,6 +60,6 @@ public class BrowseController {
     }
 
     public void setmodel() {
-        selectedModelHome.setText(MainController.getModel());
+        selectedModelHome.setText(String.valueOf(MainController.getModel().modelName));
     }
 }

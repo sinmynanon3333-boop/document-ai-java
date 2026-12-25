@@ -27,11 +27,10 @@ public class SelectModelController {
 
     @FXML
     private void setModel(ActionEvent event) throws IOException {
-        String model = selectedModelTextField.getText();
-        MainController.setSelectModel(model);
+        MainController.ModelType selected=ModelListView.getSelectionModel().getSelectedItem();
+        MainController.setSelectModel(selected);
         browse.setmodel();
         this.Cancel(event);
-        // call Browsecontroller setmodel method
 
     }
 
@@ -46,7 +45,7 @@ public class SelectModelController {
         ModelListView.getItems().setAll(models);
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
 
-            ModelListView.getItems().setAll( models.stream().filter(model -> model.modelName.toLowerCase().contains(value.toLowerCase())).toList());});
+            ModelListView.getItems().setAll( models.stream().filter(model -> model.modelName.toLowerCase() .contains(value.toLowerCase())).toList());});
         ModelListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(MainController.ModelType item, boolean empty) {

@@ -4,28 +4,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.stage.Stage;
+
 public class MainController {
     public static class ModelType {
-    String modelName;
-    String SizeParamt;
-    int ContextLen;
-    String[] campibility;
-    public ModelType(String modelname,String size,int Context,String[] camp){
-        this.modelName=modelname;
-        this.SizeParamt=size;
-        this.ContextLen=Context;
-        this.campibility=camp;
+        String modelName;
+        String SizeParamt;
+        int ContextLen;
+        String[] campibility;
+
+        public ModelType(String modelname, String size, int Context, String[] camp) {
+            this.modelName = modelname;
+            this.SizeParamt = size;
+            this.ContextLen = Context;
+            this.campibility = camp;
+        }
+
+        public ModelType getModel() {
+            return this;
+        }
+
+        @Override
+        public String toString() {
+            return "Model: " + this.modelName + ", Size : " + this.SizeParamt + ", Context : " + this.ContextLen;
+        }
     }
-    public ModelType getModel(){
-        return  this;
-    }
-    @Override
-    public String toString(){
-        return "Model: "+this.modelName+", Size : "+this.SizeParamt+", Context : "+this.ContextLen;
-    }
-}
+
     private static final MainController instance = new MainController();
-    private static String selectedModel;
+    private static MainController.ModelType selectedModel;
     private static Stage popUp;
     private static List<ModelType> models = new ArrayList<>();
 
@@ -45,18 +50,20 @@ public class MainController {
         return popUp;
     }
 
-    public static void setSelectModel(String selectModel) {
+    public static void setSelectModel(MainController.ModelType selectModel) {
         selectedModel = selectModel;
     }
 
-    public static String getModel() {
+    public static MainController.ModelType getModel() {
         return selectedModel;
     }
-    public  static  List<ModelType> getModels(){
-        return  models;
+
+    public static List<ModelType> getModels() {
+        return models;
     }
-    public static  void setModels(List<ModelType> requestModel){
-        models=requestModel;
+
+    public static void setModels(List<ModelType> requestModel) {
+        models = requestModel;
     }
 
 }
