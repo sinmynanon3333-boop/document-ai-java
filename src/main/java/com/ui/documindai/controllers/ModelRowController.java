@@ -1,15 +1,19 @@
-// package com.ui.documindai.controllers;
+package com.ui.documindai.controllers;
 
-// public class ModelRowController {
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 
-//     @FXML private Label nameLabel;
-//     @FXML private Label detailsLabel;
-//     @FXML private Label sizeLabel;
+public class ModelRowController {
 
-//     /** Fill the row with one model's data. */
-//     public void setData(LocalModel model) {
-//         nameLabel.setText(model.fileName());
-//         detailsLabel.setText(model.details());
-//         sizeLabel.setText(model.size());
-// }
-// }
+    @FXML private Label nameLabel;
+    @FXML private Label detailsLabel;
+    @FXML private Label sizeLabel;
+
+    /** Fill the row with one model's data. */
+    public void setData(MainController.ModelType model) {
+        if(model==null) return ;
+        nameLabel.setText(model.modelName);
+        detailsLabel.setText(String.valueOf(model.ContextLen));
+        sizeLabel.setText(String.valueOf(model.SizeParamt));
+}
+}

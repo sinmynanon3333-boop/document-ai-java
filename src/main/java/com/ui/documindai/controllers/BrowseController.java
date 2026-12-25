@@ -23,7 +23,8 @@ public class BrowseController {
     Parent root;
     @FXML
     private Label selectedModelHome;
-    private List<MainController.ModelType> models=null;
+    private List<MainController.ModelType> models = null;
+
     public void onClickBrowse(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(
                 getClass().getResource(
@@ -39,23 +40,25 @@ public class BrowseController {
         popup.setResizable(false);
         popup.setScene(new Scene(root, 560, 461));
         MainController.setStagePopUp(popup);
-        
-        models=MainController.getModels();
-        for(MainController.ModelType model: models){
+
+        models = MainController.getModels();
+        for (MainController.ModelType model : models) {
             System.out.println(model);
         }
         popup.showAndWait();
     }
-    @FXML 
-    private void initialize(){
-        try{
-            OllamaStart request=new OllamaStart();
+
+    @FXML
+    private void initialize() {
+        try {
+            OllamaStart request = new OllamaStart();
             request.RequestModels();
-        }catch(IOException exception){
+        } catch (IOException exception) {
             System.out.println(exception.getStackTrace());
         }
-        
+
     }
+
     public void setmodel() {
         selectedModelHome.setText(MainController.getModel());
     }

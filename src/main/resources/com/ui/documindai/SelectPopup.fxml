@@ -43,7 +43,7 @@
                         <Label styleClass="muted-label" text="4 models" />
                      </children>
                   </HBox>
-                  <ListView maxHeight="-Infinity" minHeight="-Infinity" prefHeight="260.0" prefWidth="538.0" styleClass="model-list" />
+                  <ListView fx:id="ModelListView" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="260.0" prefWidth="538.0" styleClass="model-list"/>
                </children>
             </VBox>
             <Label styleClass="muted-label" text="All selected models run 100% offline on your device" />

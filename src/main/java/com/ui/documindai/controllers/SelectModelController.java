@@ -6,6 +6,7 @@ import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -42,21 +43,24 @@ public class SelectModelController {
 
     @FXML
     public void initialize() {
+        // System.err.println("fsdsdfsfd"+ModelListView);
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
         });
+        ModelListView.getItems().addAll(models);
         ModelListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(MainController.ModelType item, boolean empty) {
                 super.updateItem(item, empty);
-
                 if (empty || item == null) {
                     setGraphic(null);
                 } else {
                     try {
                         FXMLLoader loader = new FXMLLoader(
-                                getClass().getResource("model-row.fxml"));
-
-                        setGraphic(loader.load());
+                                getClass().getResource("/com/ui/documindai/model-row.fxml"));
+                        Parent root = loader.load();
+                        ModelRowController controller = loader.getController();
+                        controller.setData(item);
+                        setGraphic(root);
 
                     } catch (IOException e) {
                         e.printStackTrace();
@@ -64,7 +68,6 @@ public class SelectModelController {
                 }
             }
         });
-        ModelListView.getItems().addAll(MainController.getModels());
 
     }
 
