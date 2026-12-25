@@ -7,9 +7,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 public class SelectModelController {
@@ -20,6 +23,8 @@ public class SelectModelController {
     private List<MainController.ModelType> models = MainController.getModels();
     @FXML
     private ListView<MainController.ModelType> ModelListView;
+    @FXML
+    private Label ModelCount;
 
     public void setBrowse(BrowseController b) {
         browse = b;
@@ -27,11 +32,16 @@ public class SelectModelController {
 
     @FXML
     private void setModel(ActionEvent event) throws IOException {
-        MainController.ModelType selected=ModelListView.getSelectionModel().getSelectedItem();
+        MainController.ModelType selected = ModelListView.getSelectionModel().getSelectedItem();
         MainController.setSelectModel(selected);
         browse.setmodel();
         this.Cancel(event);
-
+    }
+    @FXML 
+    private  void KeyEnter(KeyEvent event){
+        if(event.getCode()==KeyCode.ENTER){
+            this.setModel(event);
+        }
     }
 
     @FXML
@@ -45,7 +55,9 @@ public class SelectModelController {
         ModelListView.getItems().setAll(models);
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
 
-            ModelListView.getItems().setAll( models.stream().filter(model -> model.modelName.toLowerCase() .contains(value.toLowerCase())).toList());});
+            ModelListView.getItems().setAll(models.stream()
+                    .filter(model -> model.modelName.toLowerCase().contains(value.toLowerCase())).toList());
+        });
         ModelListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(MainController.ModelType item, boolean empty) {
@@ -67,7 +79,7 @@ public class SelectModelController {
                 }
             }
         });
-
+        ModelCount.setText(models.size() + " Models");
     }
 
 }

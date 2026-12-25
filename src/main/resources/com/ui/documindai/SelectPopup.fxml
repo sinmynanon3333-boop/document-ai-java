@@ -40,7 +40,7 @@
                               <Insets />
                            </HBox.margin>
                         </Region>
-                        <Label styleClass="muted-label" text="4 models" />
+                        <Label styleClass="muted-label" text="" fx:id="ModelCount" />
                      </children>
                   </HBox>
                   <ListView fx:id="ModelListView" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="260.0" prefWidth="538.0" styleClass="model-list"/>
