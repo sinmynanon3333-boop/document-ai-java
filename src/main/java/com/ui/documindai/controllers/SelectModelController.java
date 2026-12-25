@@ -43,10 +43,10 @@ public class SelectModelController {
 
     @FXML
     public void initialize() {
-        // System.err.println("fsdsdfsfd"+ModelListView);
+        ModelListView.getItems().setAll(models);
         selectedModelTextField.textProperty().addListener((observer, old, value) -> {
-        });
-        ModelListView.getItems().addAll(models);
+
+            ModelListView.getItems().setAll( models.stream().filter(model -> model.modelName.toLowerCase().contains(value.toLowerCase())).toList());});
         ModelListView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(MainController.ModelType item, boolean empty) {
@@ -70,11 +70,5 @@ public class SelectModelController {
         });
 
     }
-
-    // @FXML
-    // private void Browse(ActionEvent event) throws IOException {
-    // // BrowseController selected=new BrowseController();
-    // // this.onClickBrowse(event);
-    // }
 
 }
