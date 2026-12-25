@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" stylesheets="@Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="260.0" minWidth="260.0" prefHeight="260.0" prefWidth="260.0" spacing="20.0" styleClass="sidebar" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+         </padding>
+         <children>
+            <Label styleClass="tagline" text="Understand Your Documents, Intelligently" wrapText="true" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-button" text="+Upload your pdf" />
+            <Label styleClass="section-label" text="IMPORTED DOCUMENTS" />
+            <ListView prefHeight="200.0" prefWidth="200.0" styleClass="doc-list" VBox.vgrow="ALWAYS" />
+            <HBox prefHeight="53.0" prefWidth="205.0" spacing="10.0" styleClass="storage-card">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="100.0">
+                     <children>
+                        <Label styleClass="storage-title" text="4 PDFs indexed" />
+                        <Label styleClass="tagline" text="85 pages ready" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+   <top>
+      <HBox prefHeight="80.0" prefWidth="1277.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="80.0" prefWidth="991.0" spacing="12.0" styleClass="header-bar">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets bottom="24.0" left="24.0" right="24.0" top="16.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="32.0" prefWidth="224.0" spacing="4.0">
+                     <children>
+                        <StackPane prefHeight="150.0" prefWidth="200.0" styleClass="brand-icon">
+                           <children>
+                              <Label styleClass="brand-icon-text" text="D" />
+                           </children>
+                        </StackPane>
+                        <Label styleClass="brand-title" text="DocumindAI" />
+                     </children>
+                  </HBox>
+                  <Region prefHeight="39.0" prefWidth="5.0" />
+                  <VBox alignment="CENTER_LEFT" prefHeight="39.0" prefWidth="434.0" styleClass="header-bar">
+                     <children>
+                        <Label prefHeight="23.0" prefWidth="271.0" styleClass="doc-title" text="Q4_Financial_Report.pdf" />
+                        <Label styleClass="tagline" text="24 pages · Indexed locall" />
+                     </children>
+                  </VBox>
+                  <Region prefHeight="39.0" prefWidth="106.0" />
+                  <Button alignment="TOP_LEFT" mnemonicParsing="false" styleClass="secondary-button" text="✨ Summarize" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="10.0" prefWidth="285.0" style="-fx-background-color: white;">
+               <children>
+                  <Label alignment="CENTER" prefHeight="45.0" prefWidth="109.0" styleClass="panel-title" text="Sources" textAlignment="JUSTIFY" />
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="580.0" prefWidth="780.0" styleClass="chat-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="20.0" styleClass="chatBox">
+               <padding>
+                  <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="12.0" styleClass="composer" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="24.0" left="200.0" right="200.0" top="24.0" />
+         </padding>
+         <children>
+            <TextField promptText="Ask a questin about your document" styleClass="chat-input" HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" styleClass="primary-button" text="Send" />
+         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+      </HBox>
+   </bottom>
+   <right>
+      <VBox prefHeight="300.0" prefWidth="300.0" styleClass="sources-panel" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefHeight="172.0" prefWidth="299.0" styleClass="source-card">
+               <children>
+                  <HBox prefHeight="36.0" prefWidth="297.0">
+                     <children>
+                        <Label styleClass="card-title" text="Operating Expenses" />
+                        <Region prefHeight="36.0" prefWidth="52.0" />
+                        <Label text="Section 2,1" />
+                     </children>
+                  </HBox>
+                  <VBox prefWidth="297.0">
+                     <children>
+                        <HBox prefHeight="82.0" prefWidth="297.0">
+                           <children>
+                              <VBox prefHeight="8.0" prefWidth="297.0" styleClass="excerpt-box">
+                                 <children>
+                                    <Label prefHeight="109.0" prefWidth="275.0" styleClass="excerpt-text" text="&quot;Operating expenses declined 12% year-over-year following the transition of batch inference workloads to local compute nodes, contributing 2.1 points to Q4 operating margin expansion.&quot;" wrapText="true">
+                                       <padding>
+                                          <Insets left="5.0" right="5.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Label styleClass="tagline" text="Q4_Financial_Report.pdf · Page 3 of 24">
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+            <Label prefHeight="38.0" prefWidth="165.0" styleClass="section-label" text="Cited in this answer" />
+            <VBox prefHeight="200.0" prefWidth="100.0" />
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </right>
+</BorderPane>

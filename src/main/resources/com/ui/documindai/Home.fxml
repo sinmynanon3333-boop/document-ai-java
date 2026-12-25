@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="800" prefWidth="1280" styleClass="root-panel" stylesheets="@style/Welcome.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <fx:include source="components/WelcomePage/WelcomeTopBar.fxml" />
+   </top>
+
+   <center>
+      <VBox alignment="CENTER" fillWidth="false">
+         <padding>
+            <Insets bottom="48" left="32" right="32" top="48" />
+         </padding>
+
+         <VBox alignment="TOP_CENTER" maxWidth="880" prefWidth="880" spacing="32">
+            <fx:include source="components/WelcomePage/WelcomeIntro.fxml" />
+
+            <HBox spacing="24">
+               <fx:include source="components/WelcomePage/LocalModelCard.fxml" />
+               <fx:include source="components/WelcomePage/CloudModelCard.fxml" />
+            </HBox>
+         </VBox>
+      </VBox>
+   </center>
+</BorderPane>

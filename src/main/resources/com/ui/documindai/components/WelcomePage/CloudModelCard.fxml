@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="428"
+      spacing="12" styleClass="card">
+   <padding>
+      <Insets top="10" right="10" bottom="10" left="10"/>
+   </padding>
+
+   <!-- Card header -->
+   <HBox alignment="CENTER_LEFT" spacing="10">
+      <HBox alignment="CENTER" minWidth="50" prefWidth="50" prefHeight="50" styleClass="icon-box">
+         <Label text="☁" textFill="#1984ff">
+            <font>
+               <Font size="23.0"/>
+            </font>
+         </Label>
+      </HBox>
+      <VBox>
+         <Label styleClass="title-md" text="Use Cloud Model (API)"/>
+         <Label styleClass="text-muted-sm" text="OpenAI, Anthropic, or Gemini"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label styleClass="badge" text="API Key"/>
+   </HBox>
+
+   <Label wrapText="true"
+          text="Connect your preferred cloud provider with an API key for faster responses and larger context windows without local GPU requirements."/>
+
+   <!-- API key box -->
+   <VBox spacing="10" styleClass="tint-box">
+      <padding>
+         <Insets top="16" right="16" bottom="16" left="16"/>
+      </padding>
+      <Label styleClass="label-blue" text="Provider API Key"/>
+      <TextField promptText="sk-••••••••••••••••"/>
+      <Label wrapText="true" text="Stored encrypted on this device. Only excerpts for your query are sent."/>
+   </VBox>
+
+   <!-- Pushes the footer to the bottom so both cards line up -->
+   <Region VBox.vgrow="ALWAYS"/>
+
+   <VBox styleClass="card-footer">
+      <padding>
+         <Insets top="12" right="20" bottom="12" left="20"/>
+      </padding>
+      <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-secondary"
+              text="Connect Cloud API →"/>
+   </VBox>
+</VBox>

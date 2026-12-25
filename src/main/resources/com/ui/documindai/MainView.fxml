@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1280" prefHeight="800"
+            stylesheets="@Style.css">
+   <left>   <fx:include fx:id="sidebar"  source="components/MainPage/Sidebar.fxml"/></left>
+   <top>    <fx:include fx:id="header"   source="components/MainPage/Header.fxml"/></top>
+   <center> <fx:include fx:id="chat"     source="components/MainPage/ChatPanel.fxml"/></center>
+   <bottom> <fx:include fx:id="composer" source="components/MainPage/Composer.fxml"/></bottom>
+   <right>  <fx:include fx:id="sources"  source="components/MainPage/SourcesPanel.fxml"/></right>
+</BorderPane>

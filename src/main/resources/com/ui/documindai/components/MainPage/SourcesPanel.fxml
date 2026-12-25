@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      minWidth="300" prefWidth="300" spacing="10" styleClass="sources-panel">
+   <padding>
+      <Insets top="16" right="8" bottom="8" left="8"/>
+   </padding>
+
+   <Label styleClass="panel-title" text="Sources"/>
+   <Label styleClass="section-label" text="Cited in this answer"/>
+
+   <!-- Source cards get added here from code -->
+   <VBox fx:id="sourceList" spacing="10" VBox.vgrow="ALWAYS"/>
+</VBox>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="model-row" stylesheets="@style/model.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.ModelRowController">
+   <children>
+      <VBox spacing="2.0">
+         <children>
+            <Label fx:id="nameLabel" styleClass="model-name" text="llama-3.2-8b-instruct.gguf" />
+            <Label fx:id="detailsLabel" styleClass="model-details" text="GGUF · Q4_K_M · 8B parameters" />
+         </children>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label fx:id="sizeLabel" styleClass="model-size" text="4.7 GB" />
+   </children>
+</HBox>

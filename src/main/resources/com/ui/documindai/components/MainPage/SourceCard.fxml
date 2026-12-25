@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="6" styleClass="source-card">
+   <padding>
+      <Insets top="10" right="10" bottom="10" left="10"/>
+   </padding>
+
+   <HBox alignment="CENTER_LEFT">
+      <Label fx:id="titleLabel" styleClass="card-title" text="Title"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label fx:id="sectionLabel" text="Section"/>
+   </HBox>
+
+   <VBox styleClass="excerpt-box">
+      <Label fx:id="excerptLabel" styleClass="excerpt-text" wrapText="true" text="Excerpt"/>
+   </VBox>
+
+   <Label fx:id="locationLabel" styleClass="tagline" text="File · Page"/>
+</VBox>
