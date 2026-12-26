@@ -18,7 +18,6 @@ public class MainController {
             this.ContextLen = Context;
             this.campibility = camp;
         }
-
         public ModelType getModel() {
             return this;
         }

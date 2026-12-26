@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import com.ui.documindai.service.OllamaStart;
+import com.ui.documindai.service.ShowError;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -61,5 +62,18 @@ public class BrowseController {
 
     public void setmodel() {
         selectedModelHome.setText(String.valueOf(MainController.getModel().modelName));
+    }
+
+    @FXML
+    public void Switch2Main(ActionEvent event) throws IOException {
+        if (MainController.getModel() == null) {
+            ShowError NeedModel = new ShowError();
+            NeedModel.showErrorDialog("Plz select a model before continue");
+            return;
+        }
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ui/documindai/MainView.fxml"));
+        Parent root = loader.load();
+        Scene curScene = ((Node) event.getSource()).getScene();
+        curScene.setRoot(root);
     }
 }

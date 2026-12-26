@@ -61,6 +61,6 @@
       <padding>
          <Insets bottom="12" left="20" right="20" top="12" />
       </padding>
-      <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-primary" text="Continue with Local Model →" />
+      <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#Switch2Main" styleClass="btn-primary" text="Continue with Local Model →" />
    </VBox>
 </VBox>

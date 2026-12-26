@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane fx:id="overlay" styleClass="overlay" stylesheets="@model-test.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" >
+
+    <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="448" styleClass="card" stylesheets="@style/model-test.css">
+
+        <!-- top spinner -->
+        <StackPane maxHeight="56" maxWidth="56" minHeight="56" minWidth="56" styleClass="badge">
+            <Group>
+                <Circle radius="15" styleClass="track" />
+                <Arc fx:id="mainArc" length="-100" radiusX="15" radiusY="15" startAngle="0" styleClass="arc" />
+            </Group>
+        </StackPane>
+
+        <Label styleClass="title" text="Testing Local Model" />
+        <Label fx:id="subtitle" styleClass="subtitle" text="Running a quick health check on model.gguf" />
+
+        <!-- steps -->
+        <VBox spacing="14" styleClass="steps">
+            <VBox.margin><Insets bottom="24" top="18" /></VBox.margin>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane fx:id="icon1" minHeight="18" minWidth="18" />
+                <Label fx:id="step1" text="Model weights &amp; checksum verified" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane fx:id="icon2" minHeight="18" minWidth="18" />
+                <Label fx:id="step2" text="Running sample inference prompt..." />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane fx:id="icon3" minHeight="18" minWidth="18" />
+                <Label fx:id="step3" text="Measuring token speed &amp; memory" />
+            </HBox>
+        </VBox>
+
+        <Button cancelButton="true" maxWidth="Infinity" onAction="#onCancel" styleClass="cancel" text="Cancel Test" />
+    </VBox>
+</StackPane>
