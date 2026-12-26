@@ -4,12 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.ui.documindai.controllers.MainController;
 
 public class OllamaStart {
-    private  List<MainController.ModelType> modelsRequest=new ArrayList<>();
+    private List<MainController.ModelType> modelsRequest = new ArrayList<>();
+
     public String start() {
         try {
             new ProcessBuilder("ollama", "serve").start();
@@ -26,22 +26,22 @@ public class OllamaStart {
     }
 
     public Boolean is_alive() throws IOException {
-        JsonNode request=HttpHelper.get("http://localhost:11434/api/tags");
-        if (request == null ) {
+        JsonNode request = HttpHelper.get("http://localhost:11434/api/tags");
+        if (request == null) {
             return false;
         }
-        JsonNode models=request.get("models");
-        for(JsonNode model :models){
-            String name=model.get("name").asText();
-            String Size=model.path("details").get("parameter_size").asText();
-            int context=model.path("details").get("context_length").asInt();
-            JsonNode capability=model.get("capabilities");
+        JsonNode models = request.get("models");
+        for (JsonNode model : models) {
+            String name = model.get("name").asText();
+            String Size = model.path("details").get("parameter_size").asText();
+            int context = model.path("details").get("context_length").asInt();
+            JsonNode capability = model.get("capabilities");
             String[] camp;
-            camp =new String[capability.size()];
-            for(int i=0;i<capability.size();i++){
-                camp[i]=capability.get(i).asText();
+            camp = new String[capability.size()];
+            for (int i = 0; i < capability.size(); i++) {
+                camp[i] = capability.get(i).asText();
             }
-            MainController.ModelType modelInsert= new MainController.ModelType(name,Size,context,camp);
+            MainController.ModelType modelInsert = new MainController.ModelType(name, Size, context, camp);
             modelsRequest.add(modelInsert);
         }
         return true;
@@ -51,8 +51,11 @@ public class OllamaStart {
         if (is_alive()) {
             MainController.setModels(modelsRequest);
         } else {
-            this.start();
-            is_alive();
+            if (this.start() == "started") {
+                this.RequestModels();
+            } else {
+                System.out.println("Model is not install");
+            }
         }
     }
 }

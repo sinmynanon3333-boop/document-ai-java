@@ -3,6 +3,8 @@ package com.ui.documindai.controllers;
 import java.io.IOException;
 import java.util.List;
 
+import com.ui.documindai.service.ShowError;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -30,17 +32,27 @@ public class SelectModelController {
         browse = b;
     }
 
-    @FXML
-    private void setModel(ActionEvent event) throws IOException {
+    private void selectedModel() {
         MainController.ModelType selected = ModelListView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            ShowError error = new ShowError();
+            error.showErrorDialog("Choose a model fist , u donut");
+            return;
+        }
         MainController.setSelectModel(selected);
         browse.setmodel();
+    }
+
+    @FXML
+    private void setModel(ActionEvent event) throws IOException {
+        this.selectedModel();
         this.Cancel(event);
     }
-    @FXML 
-    private  void KeyEnter(KeyEvent event){
-        if(event.getCode()==KeyCode.ENTER){
-            this.setModel(event);
+
+    @FXML
+    private void KeyEnter(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            this.selectedModel();
         }
     }
 
