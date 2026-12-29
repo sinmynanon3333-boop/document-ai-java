@@ -47,3 +47,4 @@
     -fx-cursor: hand;
 }
 .cancel:hover, .cancel:focused { -fx-background-color: #eff6ff; }
+.badge .progress-indicator { -fx-progress-color: #2563eb; }

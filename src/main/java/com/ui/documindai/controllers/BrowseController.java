@@ -2,10 +2,13 @@ package com.ui.documindai.controllers;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.ui.documindai.service.OllamaStart;
 import com.ui.documindai.service.ShowError;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -75,5 +78,37 @@ public class BrowseController {
         Parent root = loader.load();
         Scene curScene = ((Node) event.getSource()).getScene();
         curScene.setRoot(root);
+    }
+
+    // private Boolean TestModel(){
+    // TestModel test=new TestModel(MainController.getModel().modelName, "Hi");
+    // if(test.Test()!=null){
+    // return true;
+    // }
+    // return false;
+    // }
+    @FXML
+    private void TestModel2Main(ActionEvent event) throws IOException {
+        TestModel test = new TestModel(MainController.getModel().modelName, "hi");
+        test.Showtest(event);
+        CompletableFuture.supplyAsync(() -> {
+            return test.Test(); // Runs on background thread and waits for response
+        }).thenAccept(json -> {
+            // Switch back to the JavaFX UI thread before touching the UI/Scene
+            Platform.runLater(() -> {
+                if (json != null) {
+                    System.out.println("models work");
+                    test.close();
+                    try {
+                        this.Switch2Main(event);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    System.out.println("Model no work");
+                }
+            });
+        });
+
     }
 }
