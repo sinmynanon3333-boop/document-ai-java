@@ -27,6 +27,8 @@ public class BrowseController {
     @FXML
     private Label selectedModelHome;
     private List<MainController.ModelType> models = null;
+    @FXML
+    private Label modelsize;
 
     public void onClickBrowse(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(
@@ -63,6 +65,7 @@ public class BrowseController {
     }
 
     public void setmodel() {
+        modelsize.setText(MainController.getModel().SizeParamt);
         selectedModelHome.setText(String.valueOf(MainController.getModel().modelName));
     }
 

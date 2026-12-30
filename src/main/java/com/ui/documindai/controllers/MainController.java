@@ -9,10 +9,10 @@ public class MainController {
     public static class ModelType {
         String modelName;
         String SizeParamt;
-        int ContextLen;
+        String ContextLen;
         String[] campibility;
 
-        public ModelType(String modelname, String size, int Context, String[] camp) {
+        public ModelType(String modelname, String size, String Context, String[] camp) {
             this.modelName = modelname;
             this.SizeParamt = size;
             this.ContextLen = Context;

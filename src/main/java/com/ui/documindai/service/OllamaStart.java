@@ -30,6 +30,7 @@ public class OllamaStart {
         if (request == null) {
             return false;
         }
+        FormatNum formatted = new FormatNum();
         JsonNode models = request.get("models");
         for (JsonNode model : models) {
             String name = model.get("name").asText();
@@ -41,7 +42,10 @@ public class OllamaStart {
             for (int i = 0; i < capability.size(); i++) {
                 camp[i] = capability.get(i).asText();
             }
-            MainController.ModelType modelInsert = new MainController.ModelType(name, Size, context, camp);
+            formatted.setFormat(context);
+            MainController.ModelType modelInsert = new MainController.ModelType(name, Size,
+                    "Context : " + formatted.getFormat(),
+                    camp);
             modelsRequest.add(modelInsert);
         }
         return true;

@@ -40,7 +40,7 @@
       <HBox>
          <Label styleClass="label-blue" text="Selected Model File" />
          <Region HBox.hgrow="ALWAYS" />
-         <Label styleClass="text-muted-sm" text="4.7GB" />
+         <Label fx:id="modelsize" styleClass="text-muted-sm" text="" />
       </HBox>
       <HBox alignment="CENTER_LEFT" spacing="8" styleClass="file-row">
          <Label text="📂">

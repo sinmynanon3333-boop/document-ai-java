@@ -8,7 +8,6 @@ import java.net.http.HttpResponse;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class HttpHelper {
     public static JsonNode get(String url) {
@@ -48,7 +47,6 @@ public class HttpHelper {
         }
         ObjectMapper jsonMap = new ObjectMapper();
         JsonNode json = jsonMap.readTree(response.body());
-        ((ObjectNode)json).put("status", response.statusCode());
         return json;
     }
 
