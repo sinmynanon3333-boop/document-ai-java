@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.ui.documindai.service.OllamaStart;
 import com.ui.documindai.service.ShowError;
 
@@ -80,13 +79,6 @@ public class BrowseController {
         curScene.setRoot(root);
     }
 
-    // private Boolean TestModel(){
-    // TestModel test=new TestModel(MainController.getModel().modelName, "Hi");
-    // if(test.Test()!=null){
-    // return true;
-    // }
-    // return false;
-    // }
     @FXML
     private void TestModel2Main(ActionEvent event) throws IOException {
         TestModel test = new TestModel(MainController.getModel().modelName, "hi");
@@ -96,7 +88,13 @@ public class BrowseController {
         }).thenAccept(json -> {
             // Switch back to the JavaFX UI thread before touching the UI/Scene
             Platform.runLater(() -> {
-                if (json != null) {
+                if (json == null) {
+                    System.out.println("Model no work");
+                } else if (json.has("error")) {
+                    ShowError error = new ShowError();
+                    error.showErrorDialog(json.get("error").asText());
+                    test.close();
+                } else {
                     System.out.println("models work");
                     test.close();
                     try {
@@ -104,8 +102,6 @@ public class BrowseController {
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                } else {
-                    System.out.println("Model no work");
                 }
             });
         });
