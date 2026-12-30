@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="overlay" styleClass="overlay" stylesheets="@model-test.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane fx:id="overlay" styleClass="overlay" stylesheets="@model-test.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.TestController">
 
     <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="448" styleClass="card" stylesheets="@style/model-test.css">
 
@@ -38,6 +38,6 @@
             </HBox>
         </VBox>
 
-        <Button cancelButton="true" maxWidth="Infinity"  styleClass="cancel" text="Cancel Test" />
+        <Button cancelButton="true" maxWidth="Infinity" onAction="#close" styleClass="cancel" text="Cancel Test" />
     </VBox>
 </StackPane>

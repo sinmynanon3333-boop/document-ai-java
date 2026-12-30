@@ -47,6 +47,8 @@ public class TestModel {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ui/documindai/model-test.fxml"));
         Parent root = loader.load();
         Stage mainStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        TestController controller = loader.getController();
+        controller.setTestModel(this);
         testpopup.initOwner(mainStage);
         testpopup.initModality(Modality.APPLICATION_MODAL);
         testpopup.setTitle("Select Models");
