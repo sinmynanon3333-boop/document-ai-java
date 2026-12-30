@@ -3,6 +3,7 @@ package com.ui.documindai.controllers;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import com.ui.documindai.service.OllamaStart;
 import com.ui.documindai.service.ShowError;
@@ -101,6 +102,11 @@ public class BrowseController {
                 } else if (json.has("error")) {
                     ShowError error = new ShowError();
                     error.showErrorDialog(json.get("error").asText());
+                    try {
+                        TimeUnit.MILLISECONDS.sleep(400);
+                    } catch (Exception e) {
+                        System.out.println(e);
+                    }
                     test.close();
                 } else {
                     System.out.println("models work");
