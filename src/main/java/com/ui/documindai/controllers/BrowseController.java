@@ -84,6 +84,11 @@ public class BrowseController {
 
     @FXML
     private void TestModel2Main(ActionEvent event) throws IOException {
+        if (MainController.getModel() == null) {
+            ShowError error = new ShowError();
+            error.showErrorDialog("Plz select a model before continnue ");
+            return;
+        }
         TestModel test = new TestModel(MainController.getModel().modelName, "hi");
         test.Showtest(event);
         CompletableFuture.supplyAsync(() -> {
