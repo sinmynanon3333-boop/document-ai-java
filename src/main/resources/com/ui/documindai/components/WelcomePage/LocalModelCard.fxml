@@ -40,7 +40,7 @@
       <HBox>
          <Label styleClass="label-blue" text="Selected Model File" />
          <Region HBox.hgrow="ALWAYS" />
-         <Label styleClass="text-muted-sm" text="4.7GB" />
+         <Label fx:id="modelsize" styleClass="text-muted-sm" text="" />
       </HBox>
       <HBox alignment="CENTER_LEFT" spacing="8" styleClass="file-row">
          <Label text="📂">
@@ -61,6 +61,6 @@
       <padding>
          <Insets bottom="12" left="20" right="20" top="12" />
       </padding>
-      <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-primary" text="Continue with Local Model →" />
+      <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#TestModel2Main" styleClass="btn-primary" text="Continue with Local Model →" />
    </VBox>
 </VBox>

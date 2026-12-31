@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="520" spacing="16" styleClass="dialog" stylesheets="@style/cloud-model-popup.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+    <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label styleClass="title" text="Continue with Cloud Model" />
+                <Label styleClass="muted" text="Choose your API provider, model, and enter your key" />
+            </VBox>
+        </HBox>
+        <VBox spacing="8">
+            <Label styleClass="field-label" text="API Key Provider" />
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints><ColumnConstraints percentWidth="33.33" /><ColumnConstraints percentWidth="33.33" /><ColumnConstraints percentWidth="33.33" /></columnConstraints>
+                <ToggleButton fx:id="openAiButton" maxWidth="Infinity" styleClass="provider-card" text="OpenAI&#10;GPT series" GridPane.columnIndex="0" GridPane.rowIndex="0"><toggleGroup><ToggleGroup fx:id="providerGroup" /></toggleGroup></ToggleButton>
+                <ToggleButton fx:id="anthropicButton" maxWidth="Infinity" styleClass="provider-card" text="Anthropic&#10;Claude series" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <ToggleButton fx:id="geminiButton" maxWidth="Infinity" styleClass="provider-card" text="Gemini&#10;Google AI" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <ToggleButton fx:id="mistralButton" maxWidth="Infinity" styleClass="provider-card" text="Mistral&#10;Mistral API" toggleGroup="$providerGroup" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ToggleButton fx:id="groqButton" maxWidth="Infinity" styleClass="provider-card" text="Groq&#10;Fast inference" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <ToggleButton fx:id="customButton" maxWidth="Infinity" selected="true" styleClass="provider-card" text="Custom URL&#10;Any API endpoint" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+            </GridPane>
+        </VBox>
+        <VBox fx:id="endpointGroup" managed="false" spacing="6" >
+            <Label  fx:id="endpointLabel" managed="false" styleClass="field-label" text="API Endpoint URL" />
+            <TextField fx:id="endpointField" managed="false" promptText="https://api.your-provider.com/v1/chat/completions" />
+        </VBox>
+        <VBox fx:id="Modeloption" managed="true" spacing="6" >
+            <Label fx:id="ModeloptionLabel"styleClass="field-label" text="Model" />
+            <ComboBox fx:id="ModeloptionBox" maxWidth="Infinity" />
+        </VBox>
+        <VBox fx:id="customModelGroup" managed="true" spacing="6">
+            <Label fx:id="customModelGroupLabel" styleClass="field-label" text="Model ID" />
+            <TextField fx:id="customModelGroupField" promptText="ollama or whatever" />
+        </VBox>
+        <VBox fx:id="apiKeyGroup" spacing="6">
+            <Label fx:id="apiKeyGroupLabel" styleClass="field-label" text="Endpoint API Key" />
+            <PasswordField fx:id="apiKeyGroupField" promptText="Enter your endpoint API key..." />
+        </VBox>
+        <VBox fx:id="templateGroup" spacing="6">
+            <Label fx:id="templateGroupLabel" styleClass="field-label" text="HTTP Request Body Template (JSON)" />
+            <TextArea fx:id="templateGroupArea" prefRowCount="3" text="{&quot;model&quot;: {{model}}, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: {{prompt}}}]}" wrapText="true" />
+        </VBox>
+        <VBox fx:id="answerPathGroup" spacing="6" />
+        <Label fx:id="answerPathGroupLabel" styleClass="muted" text="Your question and matched document excerpts are sent to this provider." wrapText="true" />
+        <Separator />
+        <HBox alignment="CENTER_RIGHT" spacing="12">
+            <Button fx:id="cancelButton" cancelButton="true" styleClass="secondary" text="Cancel" />
+            <Button fx:id="connectButton" defaultButton="true" styleClass="primary" text="Connect &amp; Continue" />
+        </HBox>
+</VBox>
