@@ -1,54 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
-      HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="428"
-      spacing="12" styleClass="card">
+<VBox maxWidth="Infinity" prefWidth="428" spacing="12" styleClass="card" HBox.hgrow="ALWAYS" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.CloudPopupController">
    <padding>
-      <Insets top="10" right="10" bottom="10" left="10"/>
+      <Insets bottom="10" left="10" right="10" top="10" />
    </padding>
 
    <!-- Card header -->
    <HBox alignment="CENTER_LEFT" spacing="10">
-      <HBox alignment="CENTER" minWidth="50" prefWidth="50" prefHeight="50" styleClass="icon-box">
+      <HBox alignment="CENTER" minWidth="50" prefHeight="50" prefWidth="50" styleClass="icon-box">
          <Label text="☁" textFill="#1984ff">
             <font>
-               <Font size="23.0"/>
+               <Font size="23.0" />
             </font>
          </Label>
       </HBox>
       <VBox>
-         <Label styleClass="title-md" text="Use Cloud Model (API)"/>
-         <Label styleClass="text-muted-sm" text="OpenAI, Anthropic, or Gemini"/>
+         <Label styleClass="title-md" text="Use Cloud Model (API)" />
+         <Label styleClass="text-muted-sm" text="OpenAI, Anthropic, or Gemini" />
       </VBox>
-      <Region HBox.hgrow="ALWAYS"/>
-      <Label styleClass="badge" text="API Key"/>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label styleClass="badge" text="API Key" />
    </HBox>
 
-   <Label wrapText="true"
-          text="Connect your preferred cloud provider with an API key for faster responses and larger context windows without local GPU requirements."/>
+   <Label text="Connect your preferred cloud provider with an API key for faster responses and larger context windows without local GPU requirements." wrapText="true" />
 
    <!-- API key box -->
    <VBox spacing="10" styleClass="tint-box">
       <padding>
-         <Insets top="16" right="16" bottom="16" left="16"/>
+         <Insets bottom="16" left="16" right="16" top="16" />
       </padding>
-      <Label styleClass="label-blue" text="Provider API Key"/>
-      <TextField promptText="sk-••••••••••••••••"/>
-      <Label wrapText="true" text="Stored encrypted on this device. Only excerpts for your query are sent."/>
+      <Label styleClass="label-blue" text="Provider API Key" />
+      <TextField promptText="sk-••••••••••••••••" />
+      <Label text="Stored encrypted on this device. Only excerpts for your query are sent." wrapText="true" />
    </VBox>
 
    <!-- Pushes the footer to the bottom so both cards line up -->
-   <Region VBox.vgrow="ALWAYS"/>
+   <Region VBox.vgrow="ALWAYS" />
 
    <VBox styleClass="card-footer">
       <padding>
-         <Insets top="12" right="20" bottom="12" left="20"/>
+         <Insets bottom="12" left="20" right="20" top="12" />
       </padding>
-      <Button maxWidth="Infinity" mnemonicParsing="false" styleClass="btn-secondary"
-              text="Connect Cloud API →"/>
+      <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#cloudModel" styleClass="btn-secondary" text="Connect Cloud API →" />
    </VBox>
 </VBox>

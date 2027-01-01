@@ -21,14 +21,14 @@ public class SelectModelController {
 
     @FXML
     TextField selectedModelTextField;
-    private BrowseController browse;
+    private HomeController browse;
     private List<MainController.ModelType> models = MainController.getModels();
     @FXML
     private ListView<MainController.ModelType> ModelListView;
     @FXML
     private Label ModelCount;
 
-    public void setBrowse(BrowseController b) {
+    public void setBrowse(HomeController b) {
         browse = b;
     }
 

@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="520" spacing="16" styleClass="dialog" stylesheets="@style/cloud-model-popup.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefWidth="520" spacing="16" styleClass="dialog" stylesheets="@style/cloud-model-popup.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ui.documindai.controllers.CloudModelController">
     <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
         <HBox alignment="CENTER_LEFT" spacing="10">
             <VBox HBox.hgrow="ALWAYS">
@@ -28,33 +28,33 @@
             <Label styleClass="field-label" text="API Key Provider" />
             <GridPane hgap="10" vgap="10">
                 <columnConstraints><ColumnConstraints percentWidth="33.33" /><ColumnConstraints percentWidth="33.33" /><ColumnConstraints percentWidth="33.33" /></columnConstraints>
-                <ToggleButton fx:id="openAiButton" maxWidth="Infinity" styleClass="provider-card" text="OpenAI&#10;GPT series" GridPane.columnIndex="0" GridPane.rowIndex="0"><toggleGroup><ToggleGroup fx:id="providerGroup" /></toggleGroup></ToggleButton>
-                <ToggleButton fx:id="anthropicButton" maxWidth="Infinity" styleClass="provider-card" text="Anthropic&#10;Claude series" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                <ToggleButton fx:id="geminiButton" maxWidth="Infinity" styleClass="provider-card" text="Gemini&#10;Google AI" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                <ToggleButton fx:id="mistralButton" maxWidth="Infinity" styleClass="provider-card" text="Mistral&#10;Mistral API" toggleGroup="$providerGroup" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <ToggleButton fx:id="groqButton" maxWidth="Infinity" styleClass="provider-card" text="Groq&#10;Fast inference" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <ToggleButton fx:id="customButton" maxWidth="Infinity" selected="true" styleClass="provider-card" text="Custom URL&#10;Any API endpoint" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <ToggleButton fx:id="openAiButton" maxWidth="Infinity" onAction="#openai" styleClass="provider-card" text="OpenAI&#10;GPT series" GridPane.columnIndex="0" GridPane.rowIndex="0"><toggleGroup><ToggleGroup fx:id="providerGroup" /></toggleGroup></ToggleButton>
+                <ToggleButton fx:id="anthropicButton" maxWidth="Infinity" onAction="#claude" styleClass="provider-card" text="Anthropic&#10;Claude series" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <ToggleButton fx:id="geminiButton" maxWidth="Infinity" onAction="#gemini" styleClass="provider-card" text="Gemini&#10;Google AI" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <ToggleButton fx:id="mistralButton" maxWidth="Infinity" onAction="#mistral" styleClass="provider-card" text="Mistral&#10;Mistral API" toggleGroup="$providerGroup" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ToggleButton fx:id="groqButton" maxWidth="Infinity" onAction="#grop" styleClass="provider-card" text="Groq&#10;Fast inference" toggleGroup="$providerGroup" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <ToggleButton fx:id="customButton" maxWidth="Infinity" onAction="#ToggleCustom" selected="true" styleClass="provider-card" text="Custom URL&#10;Any API endpoint" toggleGroup="$providerGroup" GridPane.columnIndex="2" GridPane.rowIndex="1" />
          <rowConstraints>
             <RowConstraints />
             <RowConstraints />
          </rowConstraints>
             </GridPane>
         </VBox>
-        <VBox fx:id="endpointGroup" managed="false" spacing="6" >
-            <Label  fx:id="endpointLabel" managed="false" styleClass="field-label" text="API Endpoint URL" />
-            <TextField fx:id="endpointField" managed="false" promptText="https://api.your-provider.com/v1/chat/completions" />
+        <VBox fx:id="endpointGroup"  spacing="6">
+            <Label fx:id="endpointLabel"  styleClass="field-label" text="API Endpoint URL" />
+            <TextField fx:id="endpointField"  promptText="https://api.your-provider.com/v1/chat/completions" />
         </VBox>
-        <VBox fx:id="Modeloption" managed="true" spacing="6" >
-            <Label fx:id="ModeloptionLabel"styleClass="field-label" text="Model" />
+        <VBox fx:id="Modeloption"  spacing="6">
+            <Label fx:id="ModeloptionLabel" styleClass="field-label" text="Model" />
             <ComboBox fx:id="ModeloptionBox" maxWidth="Infinity" />
         </VBox>
-        <VBox fx:id="customModelGroup" managed="true" spacing="6">
+        <VBox fx:id="customModelGroup"  spacing="6">
             <Label fx:id="customModelGroupLabel" styleClass="field-label" text="Model ID" />
             <TextField fx:id="customModelGroupField" promptText="ollama or whatever" />
         </VBox>
         <VBox fx:id="apiKeyGroup" spacing="6">
-            <Label fx:id="apiKeyGroupLabel" styleClass="field-label" text="Endpoint API Key" />
-            <PasswordField fx:id="apiKeyGroupField" promptText="Enter your endpoint API key..." />
+            <Label fx:id="apiKeyGroupLabel" styleClass="field-label" text=" API Key" />
+            <PasswordField fx:id="apiKeyGroupField" promptText="Enter your API key..." />
         </VBox>
         <VBox fx:id="templateGroup" spacing="6">
             <Label fx:id="templateGroupLabel" styleClass="field-label" text="HTTP Request Body Template (JSON)" />

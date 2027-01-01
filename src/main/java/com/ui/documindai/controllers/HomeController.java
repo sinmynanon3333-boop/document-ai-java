@@ -19,7 +19,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-public class BrowseController {
+public class HomeController {
 
     @FXML
     Stage popup;
