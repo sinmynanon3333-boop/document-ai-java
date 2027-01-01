@@ -64,7 +64,7 @@
         <Label fx:id="answerPathGroupLabel" styleClass="muted" text="Your question and matched document excerpts are sent to this provider." wrapText="true" />
         <Separator />
         <HBox alignment="CENTER_RIGHT" spacing="12">
-            <Button fx:id="cancelButton" cancelButton="true" styleClass="secondary" text="Cancel" />
+            <Button fx:id="cancelButton" onAction="#handleClose" styleClass="secondary" text="Cancel" />
             <Button fx:id="connectButton" defaultButton="true" styleClass="primary" text="Connect &amp; Continue" />
         </HBox>
 </VBox>

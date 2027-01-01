@@ -83,6 +83,11 @@ public class CloudModelController {
     private ToggleButton mistralButton;
     @FXML
     private ToggleButton groqButton;
+    CloudPopupController cloudPopup;
+
+    public void setController(CloudPopupController control) {
+        cloudPopup = control;
+    }
 
     @FXML
     private void initialize() {
@@ -184,5 +189,10 @@ public class CloudModelController {
             Modeloption.setVisible(false);
             apiKeyGroup.setVisible(false);
         }
+    }
+
+    @FXML
+    private void handleClose(ActionEvent event) {
+        cloudPopup.close();
     }
 }

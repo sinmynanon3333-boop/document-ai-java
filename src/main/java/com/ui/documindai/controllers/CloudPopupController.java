@@ -12,11 +12,13 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class CloudPopupController {
+    public Stage cloudpopup = new Stage();
      @FXML
     private void cloudModel(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ui/documindai/cloud-model-popup.fxml"));
         Parent root = loader.load();
-        Stage cloudpopup = new Stage();
+        CloudModelController b=loader.getController();
+        b.setController(this);
         Stage mainStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         cloudpopup.initOwner(mainStage);
         cloudpopup.initModality(Modality.APPLICATION_MODAL);
@@ -24,5 +26,8 @@ public class CloudPopupController {
         cloudpopup.setResizable(false);
         cloudpopup.setScene(new Scene(root));
         cloudpopup.show();
+    }
+    public  void close(){
+        this.cloudpopup.close();
     }
 }
