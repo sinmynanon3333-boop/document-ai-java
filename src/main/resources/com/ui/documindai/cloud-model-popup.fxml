@@ -58,7 +58,7 @@
         </VBox>
         <VBox fx:id="templateGroup" spacing="6">
             <Label fx:id="templateGroupLabel" styleClass="field-label" text="HTTP Request Body Template (JSON)" />
-            <TextArea fx:id="templateGroupArea" prefRowCount="3" text="{&quot;model&quot;: {{model}}, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: {{prompt}}}]}" wrapText="true" />
+            <TextArea fx:id="templateGroupArea" prefRowCount="3" text="Authorization: Bearer {{apikey}} &#10;  {&#10;  &quot;model&quot;: {{ModelId}},&#10;  &quot;messages&quot;: [ {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: {{prompt}}  }]&#10;}" wrapText="true" />
         </VBox>
         <VBox fx:id="answerPathGroup" spacing="6" />
         <Label fx:id="answerPathGroupLabel" styleClass="muted" text="Your question and matched document excerpts are sent to this provider." wrapText="true" />

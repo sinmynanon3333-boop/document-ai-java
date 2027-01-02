@@ -111,5 +111,6 @@ public class AiProviderRequest {
         }
         return true;
     }
+    // public Boolean customeModel(m)
 //    TODO : create custom model request
 }
