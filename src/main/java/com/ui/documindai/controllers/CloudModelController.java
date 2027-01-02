@@ -2,10 +2,15 @@ package com.ui.documindai.controllers;
 
 import java.util.List;
 
+import com.ui.documindai.service.ShowError;
+
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
 
@@ -84,6 +89,14 @@ public class CloudModelController {
     @FXML
     private ToggleButton groqButton;
     CloudPopupController cloudPopup;
+    @FXML
+    private TextArea templateGroupArea;
+    @FXML
+    private TextField customModelGroupField;
+    @FXML
+    private PasswordField apiKeyGroupField;
+    @FXML
+    private TextField endpointField;
 
     public void setController(CloudPopupController control) {
         cloudPopup = control;
@@ -92,6 +105,7 @@ public class CloudModelController {
     @FXML
     private void initialize() {
         handleNone();
+        ToggleCustom(null);
         endpointGroup.managedProperty().bind(endpointGroup.visibleProperty());
         Modeloption.managedProperty().bind(Modeloption.visibleProperty());
         customModelGroup.managedProperty().bind(customModelGroup.visibleProperty());
@@ -194,5 +208,23 @@ public class CloudModelController {
     @FXML
     private void handleClose(ActionEvent event) {
         cloudPopup.close();
+    }
+
+    @FXML
+    private void handleSubmit(ActionEvent event) {
+        ShowError error = new ShowError();
+        if (!openAiButton.isSelected() && !anthropicButton.isSelected() && !geminiButton.isSelected()
+                && !mistralButton.isSelected() && !groqButton.isSelected() && !customButton.isSelected()) {
+            error.showErrorDialog("Plz select a provider first");
+        } else if (customButton.isSelected()
+                && (endpointField.getText().isBlank() || customModelGroupField.getText().isBlank()
+                        || apiKeyGroupField.getText().isBlank())) {
+            error.showErrorDialog("Plz fill out all the requirment");
+        } else if (!customButton.isSelected() && apiKeyGroupField.getText().isBlank()) {
+            error.showErrorDialog("Plz fill in your api key");
+        } else {
+            // TODO :: Test model endpoint and api key
+            error.showErrorDialog("what");
+        }
     }
 }

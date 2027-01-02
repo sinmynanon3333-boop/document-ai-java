@@ -18,6 +18,7 @@ public class MainController {
             this.ContextLen = Context;
             this.campibility = camp;
         }
+
         public ModelType getModel() {
             return this;
         }
@@ -28,8 +29,15 @@ public class MainController {
         }
     }
 
+    public static class CloudType {
+        String modelName;
+        String providerName;
+        String apikey;
+    }
+
     private static final MainController instance = new MainController();
     private static MainController.ModelType selectedModel;
+    private static MainController.CloudType cloudModel;
     private static Stage popUp;
     private static List<ModelType> models = new ArrayList<>();
 
@@ -63,6 +71,14 @@ public class MainController {
 
     public static void setModels(List<ModelType> requestModel) {
         models = requestModel;
+    }
+
+    public static void setCloudModel(MainController.CloudType cloud) {
+        cloudModel = cloud;
+    }
+
+    public static MainController.CloudType getCloudModel() {
+        return cloudModel;
     }
 
 }
