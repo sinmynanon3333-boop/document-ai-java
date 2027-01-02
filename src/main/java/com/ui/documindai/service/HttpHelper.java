@@ -32,12 +32,23 @@ public class HttpHelper {
         }
     }
 
-    public static JsonNode post(String url, String jsonBody) throws IOException {
+    public static JsonNode post(String url, String jsonBody, Boolean IsAuthor, String apiKey, String AuthorHeader)
+            throws IOException {
         HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
-                .build();
+        HttpRequest request;
+        if (IsAuthor) {
+            request = HttpRequest.newBuilder().uri(URI.create(url))
+                    .header("Content-Type", "application/json")
+                    .header(AuthorHeader, apiKey)
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
+                    .build();
+        } else {
+            request = HttpRequest.newBuilder().uri(URI.create(url))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
+                    .build();
+        }
+
         HttpResponse<String> response;
         try {
             response = client.send(request, HttpResponse.BodyHandlers.ofString());

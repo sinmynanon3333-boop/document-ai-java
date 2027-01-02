@@ -33,7 +33,7 @@ public class TestModel {
                 """.formatted(modelName, prompt);
         try {
             System.out.println("Sending json : " + jsonBody);
-            JsonNode response = HttpHelper.post("http://localhost:11434/api/generate", jsonBody);
+            JsonNode response = HttpHelper.post("http://localhost:11434/api/generate", jsonBody, false, null);
             System.out.println(response);
             return response;
         } catch (Exception exception) {
